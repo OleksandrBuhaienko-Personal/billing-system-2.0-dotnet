@@ -1,0 +1,31 @@
+﻿AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS:Serverless-2024-09-27
+
+Globals: 
+	Function:
+	MemorySize: 256
+	Architecture: [x86_64]
+	Runtime: dotnet8
+	Timeout: 30
+	Tracing: Active
+
+Resources: 
+
+	MinimalGetProductsFunction: 
+		Type: AWS::Serverless::Function
+		Properties: 
+			CodeUri: .
+			Handler: BillingSystem2_0.WebAPI
+			Events: 
+				Api:
+					Type: HttpApi
+					Properties: 
+						Path: /{proxy+}
+						Method: ALL
+
+
+Outputs: 
+	ApiUrl:
+		Description: "API Gateway endpoint URL"
+
+	  

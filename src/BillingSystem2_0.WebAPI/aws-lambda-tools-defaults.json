@@ -1,0 +1,15 @@
+{
+
+  "profile": "default",
+  "region": "eu-north-1",
+  "configuration": "Release",
+  "function-architecture": "x86_64",
+  "framework": "net8.0",
+  "function-runtime": "dotnet8",
+  "function-name": "BillingSystem2_0-WebAPI",
+  "function-memory-size": 256,
+  "function-timeout": 30,
+  "function-handler": "BillingSystem2_0.WebAPI",
+  "function-url-enable": true
+
+}

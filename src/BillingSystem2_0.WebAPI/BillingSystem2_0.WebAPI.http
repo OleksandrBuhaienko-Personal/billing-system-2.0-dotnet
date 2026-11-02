@@ -1,0 +1,6 @@
+@BillingSystem2_0.WebAPI_HostAddress = http://localhost:7236
+
+GET {{BillingSystem2_0.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
