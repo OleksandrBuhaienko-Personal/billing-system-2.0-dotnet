@@ -1,4 +1,4 @@
-﻿using BillingSystem2_0.Domain.Filters.Base;
+using BillingSystem2_0.Domain.Filters.Base;
 using BillingSystem2_0.Domain.Interfaces.Services;
 using BillingSystem2_0.WebApi.Models.Shared;
 using FastEndpoints;
@@ -21,7 +21,7 @@ namespace BillingSystem2_0.WebAPI.Endpoints.Projects
             .WithSummary("Get all filtered projects count!"));
         }
 
-        public override async Task HandleAsync([FromQuery] BaseFilter filter, CancellationToken ct)
+        public override async Task HandleAsync([Microsoft.AspNetCore.Mvc.FromQuery] BaseFilter filter, CancellationToken ct)
         {
             var countDto = await ProjectService.GetAllFilteredCountAsync(filter);
             var response = Mapper.Map<ItemsCountResponse>(countDto);

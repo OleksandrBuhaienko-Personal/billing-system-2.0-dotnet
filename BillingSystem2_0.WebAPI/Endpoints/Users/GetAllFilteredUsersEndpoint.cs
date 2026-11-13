@@ -1,4 +1,4 @@
-﻿using BillingSystem2_0.Domain.Filters.Users;
+using BillingSystem2_0.Domain.Filters.Users;
 using BillingSystem2_0.Domain.Interfaces.Services;
 using BillingSystem2_0.WebApi.Models.Users;
 using FastEndpoints;
@@ -21,7 +21,7 @@ namespace BillingSystem2_0.WebAPI.Endpoints.Users
             .WithSummary("Get all filtered users!"));
         }
 
-        public override async Task HandleAsync([FromQuery] UserFilter filter, CancellationToken ct)
+        public override async Task HandleAsync([Microsoft.AspNetCore.Mvc.FromQuery] UserFilter filter, CancellationToken ct)
         {
             var filteredUsers = await UserService.GetAllFilteredAsync(filter);
             UserResponse[] filteredResponse = Mapper.Map<IEnumerable<UserResponse>>(filteredUsers).ToArray();

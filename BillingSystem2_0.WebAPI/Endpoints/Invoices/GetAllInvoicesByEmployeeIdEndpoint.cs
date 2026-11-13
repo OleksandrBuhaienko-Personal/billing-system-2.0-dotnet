@@ -1,4 +1,4 @@
-﻿using BillingSystem2_0.Domain.Filters.Invoices;
+using BillingSystem2_0.Domain.Filters.Invoices;
 using BillingSystem2_0.Domain.Interfaces.Services;
 using BillingSystem2_0.WebApi.Models.Invoices;
 using FastEndpoints;
@@ -21,7 +21,7 @@ namespace BillingSystem2_0.WebAPI.Endpoints.Invoices
             .WithSummary("Get all invoices by employee Id!"));
         }
 
-        public override async Task HandleAsync([FromQuery] InvoiceFilter filter, CancellationToken ct)
+        public override async Task HandleAsync([Microsoft.AspNetCore.Mvc.FromQuery] InvoiceFilter filter, CancellationToken ct)
         {
             var filteredInvoices = await InvoiceService.GetAllFilteredAsync(filter);
             InvoiceResponse[] filteredResponse = Mapper.Map<IEnumerable<InvoiceResponse>>(filteredInvoices).ToArray();

@@ -1,4 +1,4 @@
-﻿using BillingSystem2_0.Application.Services;
+using BillingSystem2_0.Application.Services;
 using BillingSystem2_0.Domain.Filters.Invoices;
 using BillingSystem2_0.Domain.Filters.Workdays;
 using BillingSystem2_0.Domain.Interfaces.Services;
@@ -24,7 +24,7 @@ namespace BillingSystem2_0.WebAPI.Endpoints.Invoices
             .WithSummary("Get all filtered invoices count!"));
         }
 
-        public override async Task HandleAsync([FromQuery] InvoiceFilter filter, CancellationToken ct)
+        public override async Task HandleAsync([Microsoft.AspNetCore.Mvc.FromQuery] InvoiceFilter filter, CancellationToken ct)
         {
             var countDto = await InvoiceService.GetAllFilteredCountAsync(filter);
             var response = Mapper.Map<ItemsCountResponse>(countDto);

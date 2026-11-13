@@ -1,4 +1,4 @@
-﻿using FastEndpoints;
+using FastEndpoints;
 using BillingSystem2_0.Domain.Interfaces.Services;
 using BillingSystem2_0.Domain.Filters.Employees;
 using Microsoft.AspNetCore.Mvc;
@@ -21,7 +21,7 @@ namespace BillingSystem2_0.WebAPI.Endpoints.Employees
             .WithSummary("Get all filtered employees!"));
         }
 
-        public override async Task HandleAsync([FromQuery] EmployeeFilter filter, CancellationToken ct)
+        public override async Task HandleAsync([Microsoft.AspNetCore.Mvc.FromQuery] EmployeeFilter filter, CancellationToken ct)
         {
             var filteredEmployees = await EmployeeService.GetAllFilteredAsync(filter);
             EmployeeResponse[] filteredResponse = Mapper.Map<IEnumerable<EmployeeResponse>>(filteredEmployees).ToArray();

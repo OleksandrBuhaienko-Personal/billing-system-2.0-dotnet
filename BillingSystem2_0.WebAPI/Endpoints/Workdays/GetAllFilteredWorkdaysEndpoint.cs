@@ -1,4 +1,4 @@
-﻿using BillingSystem2_0.Domain.Filters.Workdays;
+using BillingSystem2_0.Domain.Filters.Workdays;
 using BillingSystem2_0.Domain.Interfaces.Services;
 using BillingSystem2_0.WebApi.Models.Workdays;
 using FastEndpoints;
@@ -22,7 +22,7 @@ namespace BillingSystem2_0.WebAPI.Endpoints.Workdays
             .WithSummary("Get all filtered workdays!"));
         }
 
-        public override async Task HandleAsync([FromQuery] WorkdayFilter filter, CancellationToken ct)
+        public override async Task HandleAsync([Microsoft.AspNetCore.Mvc.FromQuery] WorkdayFilter filter, CancellationToken ct)
         {
             var filteredWorkdays = await WorkdayService.GetAllFilteredAsync(filter);
             WorkdayResponse[] filteredResponse = Mapper.Map<IEnumerable<WorkdayResponse>>(filteredWorkdays).ToArray();
