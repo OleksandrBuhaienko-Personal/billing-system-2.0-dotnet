@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BillingSystem2_0.Domain\BillingSystem2_0.Domain.csproj" />
+    <ProjectReference Include="..\..\BillingSystem2_0.Domain\BillingSystem2_0.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -7,7 +7,7 @@
 	<AWSProjectType>Lambda</AWSProjectType>
 	<UserSecretsId>aspnet-BillingSystem2_0.WebAPI-ca54a31c-4649-49d0-b361-4ed8f09cbcdf</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-    <DockerfileContext>..\..</DockerfileContext>
+    <DockerfileContext>..</DockerfileContext>
   </PropertyGroup>
 
   <ItemGroup>
@@ -30,14 +30,14 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BillingSystem2_0.Application\BillingSystem2_0.Application.csproj" />
-    <ProjectReference Include="..\BillingSystem2_0.Auth\BillingSystem2_0.Auth.csproj" />
+    <ProjectReference Include="..\Infrastructure\BillingSystem2_0.Auth\BillingSystem2_0.Auth.csproj" />
     <ProjectReference Include="..\BillingSystem2_0.Domain\BillingSystem2_0.Domain.csproj" />
-    <ProjectReference Include="..\BillingSystem2_0.Infrastructure\BillingSystem2_0.Infrastructure.Persistance.csproj" />
+    <ProjectReference Include="..\Infrastructure\BillingSystem2_0.Infrastructure.Persistance\BillingSystem2_0.Infrastructure.Persistance.csproj" />
     <ProjectReference Include="..\Infrastructure\BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator\BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator.csproj" />
     <ProjectReference Include="..\Infrastructure\BillingSystem2_0.Infrastructure.Aws.Messaging\BillingSystem2_0.Infrastructure.Aws.Messaging.csproj" />
     <ProjectReference Include="..\Infrastructure\BillingSystem2_0.Infrastructure.Aws.Storage\BillingSystem2_0.Infrastructure.Aws.Storage.csproj" />
-    <ProjectReference Include="..\Infrastructure\InvoiceGeneration\BillingSystem2_0.Infrastructure.InvoiceGeneration.csproj" />
-    <ProjectReference Include="..\WebApi\BillingSystem2_0.WebApi.Models\BillingSystem2_0.WebApi.Models.csproj" />
+    <ProjectReference Include="..\Infrastructure\BillingSystem2_0.Infrastructure.InvoiceGeneration\BillingSystem2_0.Infrastructure.InvoiceGeneration.csproj" />
+    <ProjectReference Include="..\BillingSystem2_0.WebApi.Models\BillingSystem2_0.WebApi.Models.csproj" />
   </ItemGroup>
 
   <ItemGroup>

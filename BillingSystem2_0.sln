@@ -3,31 +3,27 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35122.118
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{97D0C98E-15E6-47D8-919F-30F5862BC824}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Domain", "BillingSystem2_0.Domain\BillingSystem2_0.Domain.csproj", "{928C84AB-3923-44A6-88BB-50089EDF3313}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Domain", "src\BillingSystem2_0.Domain\BillingSystem2_0.Domain.csproj", "{928C84AB-3923-44A6-88BB-50089EDF3313}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Application", "BillingSystem2_0.Application\BillingSystem2_0.Application.csproj", "{9DBF671E-585F-4616-B337-F90550455F39}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Application", "src\BillingSystem2_0.Application\BillingSystem2_0.Application.csproj", "{9DBF671E-585F-4616-B337-F90550455F39}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Infrastructure.Persistance", "src\BillingSystem2_0.Infrastructure\BillingSystem2_0.Infrastructure.Persistance.csproj", "{7DCD0E5F-9CAB-45A8-A215-7D3069AB23ED}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Infrastructure.Persistance", "Infrastructure\BillingSystem2_0.Infrastructure.Persistance\BillingSystem2_0.Infrastructure.Persistance.csproj", "{7DCD0E5F-9CAB-45A8-A215-7D3069AB23ED}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{CC76C0B0-C20B-48E0-8928-C03D628B31C8}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.WebAPI", "src\BillingSystem2_0.WebAPI\BillingSystem2_0.WebAPI.csproj", "{748F6052-9F25-4653-90FE-47724A36F765}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.WebAPI", "BillingSystem2_0.WebAPI\BillingSystem2_0.WebAPI.csproj", "{748F6052-9F25-4653-90FE-47724A36F765}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Infrastructure.InvoiceGeneration", "src\Infrastructure\InvoiceGeneration\BillingSystem2_0.Infrastructure.InvoiceGeneration.csproj", "{85B91676-6485-4038-A9B1-922A911ACA24}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Infrastructure.InvoiceGeneration", "Infrastructure\BillingSystem2_0.Infrastructure.InvoiceGeneration\BillingSystem2_0.Infrastructure.InvoiceGeneration.csproj", "{85B91676-6485-4038-A9B1-922A911ACA24}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebApi", "WebApi", "{9823155C-4BF3-4986-8059-1AD78D2CBA74}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.WebApi.Models", "BillingSystem2_0.WebApi.Models\BillingSystem2_0.WebApi.Models.csproj", "{CD88CA09-A539-4370-AE29-BDA0554F4C32}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.WebApi.Models", "src\WebApi\BillingSystem2_0.WebApi.Models\BillingSystem2_0.WebApi.Models.csproj", "{CD88CA09-A539-4370-AE29-BDA0554F4C32}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Auth", "Infrastructure\BillingSystem2_0.Auth\BillingSystem2_0.Auth.csproj", "{EA824D0B-5E93-445B-983B-D8121C462E93}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Auth", "src\BillingSystem2_0.Auth\BillingSystem2_0.Auth.csproj", "{EA824D0B-5E93-445B-983B-D8121C462E93}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator", "Infrastructure\BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator\BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator.csproj", "{0AAC7D76-9F7E-4F85-8A74-95E177D2F669}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator", "src\Infrastructure\BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator\BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator.csproj", "{0AAC7D76-9F7E-4F85-8A74-95E177D2F669}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Infrastructure.Aws.Messaging", "Infrastructure\BillingSystem2_0.Infrastructure.Aws.Messaging\BillingSystem2_0.Infrastructure.Aws.Messaging.csproj", "{2D2A2186-DE56-4472-A500-65C52AB70441}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Infrastructure.Aws.Messaging", "src\Infrastructure\BillingSystem2_0.Infrastructure.Aws.Messaging\BillingSystem2_0.Infrastructure.Aws.Messaging.csproj", "{2D2A2186-DE56-4472-A500-65C52AB70441}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Infrastructure.Aws.Storage", "src\Infrastructure\BillingSystem2_0.Infrastructure.Aws.Storage\BillingSystem2_0.Infrastructure.Aws.Storage.csproj", "{66FE47A2-2ADF-4706-B4A0-1C3CE24F778B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Infrastructure.Aws.Storage", "Infrastructure\BillingSystem2_0.Infrastructure.Aws.Storage\BillingSystem2_0.Infrastructure.Aws.Storage.csproj", "{66FE47A2-2ADF-4706-B4A0-1C3CE24F778B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -80,12 +76,8 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{928C84AB-3923-44A6-88BB-50089EDF3313} = {97D0C98E-15E6-47D8-919F-30F5862BC824}
-		{9DBF671E-585F-4616-B337-F90550455F39} = {97D0C98E-15E6-47D8-919F-30F5862BC824}
 		{7DCD0E5F-9CAB-45A8-A215-7D3069AB23ED} = {CC76C0B0-C20B-48E0-8928-C03D628B31C8}
-		{CC76C0B0-C20B-48E0-8928-C03D628B31C8} = {97D0C98E-15E6-47D8-919F-30F5862BC824}
 		{85B91676-6485-4038-A9B1-922A911ACA24} = {CC76C0B0-C20B-48E0-8928-C03D628B31C8}
-		{CD88CA09-A539-4370-AE29-BDA0554F4C32} = {9823155C-4BF3-4986-8059-1AD78D2CBA74}
 		{EA824D0B-5E93-445B-983B-D8121C462E93} = {CC76C0B0-C20B-48E0-8928-C03D628B31C8}
 		{0AAC7D76-9F7E-4F85-8A74-95E177D2F669} = {CC76C0B0-C20B-48E0-8928-C03D628B31C8}
 		{2D2A2186-DE56-4472-A500-65C52AB70441} = {CC76C0B0-C20B-48E0-8928-C03D628B31C8}

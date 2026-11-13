@@ -18,9 +18,9 @@
   <ItemGroup>
     <ProjectReference Include="..\..\BillingSystem2_0.Application\BillingSystem2_0.Application.csproj" />
     <ProjectReference Include="..\..\BillingSystem2_0.Domain\BillingSystem2_0.Domain.csproj" />
-    <ProjectReference Include="..\..\BillingSystem2_0.Infrastructure\BillingSystem2_0.Infrastructure.Persistance.csproj" />
+    <ProjectReference Include="..\BillingSystem2_0.Infrastructure.Persistance\BillingSystem2_0.Infrastructure.Persistance.csproj" />
     <ProjectReference Include="..\BillingSystem2_0.Infrastructure.Aws.Storage\BillingSystem2_0.Infrastructure.Aws.Storage.csproj" />
-    <ProjectReference Include="..\InvoiceGeneration\BillingSystem2_0.Infrastructure.InvoiceGeneration.csproj" />
+    <ProjectReference Include="..\BillingSystem2_0.Infrastructure.InvoiceGeneration\BillingSystem2_0.Infrastructure.InvoiceGeneration.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="appsettings.json">
