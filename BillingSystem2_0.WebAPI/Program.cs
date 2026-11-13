@@ -7,6 +7,7 @@ using BillingSystem2_0.WebAPI.Middlewares.GlobalExceptionHandler;
 using BillingSystem2_0.Infrastructure.Aws.Messaging;
 using BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator;
 using BillingSystem2_0.Infrastructure.Aws.Storage;
+using BillingSystem2_0.WebAPI.Extensions;
 
 namespace BillingSystem2_0.WebAPI
 {
@@ -21,6 +22,14 @@ namespace BillingSystem2_0.WebAPI
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
+            // Local-only: project configuration into environment variables and
+            // configure the AWS SDK profile/region for Development runs.
+            if (builder.Environment.IsDevelopment())
+            {
+                builder.Services.ConfigureLocalEnvironmentVariables(builder.Configuration);
+                builder.Services.ConfigureLocalAwsEnvironment(builder.Configuration);
+            }
 
             //Adding custom extension methods for adding services to our application
             builder.Services.AddDbAndRepositoryServices(builder.Configuration);
