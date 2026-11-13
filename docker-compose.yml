@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: billingsystem2-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-billingsystem2-0}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - billingsystem2-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-billingsystem2-0}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  billingsystem2-pgdata:
