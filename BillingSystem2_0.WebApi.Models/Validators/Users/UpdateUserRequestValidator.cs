@@ -16,7 +16,7 @@ namespace BillingSystem2_0.WebApi.Models.Validators.Users
                 .Matches(@"[A-Z]").WithMessage("PasswordHash must contain at least one uppercase letter.")
                 .Matches(@"[a-z]").WithMessage("PasswordHash must contain at least one lowercase letter.")
                 .Matches(@"[0-9]").WithMessage("PasswordHash must contain at least one number.")
-                .Matches(@"[\!\@\#\$\%\^\&\*\(\)\_\+\-]").WithMessage("PasswordHash must contain at least one special character.");
+                .Matches(@"[\!\@\#\$\%\^\&\*\(\)\+\-]").WithMessage("PasswordHash must contain at least one special character.");
         }
     }
 }

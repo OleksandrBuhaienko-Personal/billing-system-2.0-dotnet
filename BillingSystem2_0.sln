@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Infrastruc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Infrastructure.Aws.Storage", "Infrastructure\BillingSystem2_0.Infrastructure.Aws.Storage\BillingSystem2_0.Infrastructure.Aws.Storage.csproj", "{66FE47A2-2ADF-4706-B4A0-1C3CE24F778B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingSystem2_0.Tests", "BillingSystem2_0.Tests\BillingSystem2_0.Tests.csproj", "{22562667-B73B-4D52-8520-8814EDEE48EA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -71,6 +73,10 @@ Global
 		{66FE47A2-2ADF-4706-B4A0-1C3CE24F778B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{66FE47A2-2ADF-4706-B4A0-1C3CE24F778B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{66FE47A2-2ADF-4706-B4A0-1C3CE24F778B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22562667-B73B-4D52-8520-8814EDEE48EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22562667-B73B-4D52-8520-8814EDEE48EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22562667-B73B-4D52-8520-8814EDEE48EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22562667-B73B-4D52-8520-8814EDEE48EA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
