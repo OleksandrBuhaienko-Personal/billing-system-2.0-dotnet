@@ -1,13 +1,10 @@
 using BillingSystem2_0.Application;
+using BillingSystem2_0.Auth;
 using BillingSystem2_0.Infrastructure.Persistance;
+using BillingSystem2_0.WebAPI.Extensions;
+using BillingSystem2_0.WebAPI.Middlewares.GlobalExceptionHandler;
 using FastEndpoints;
 using FastEndpoints.Swagger;
-using BillingSystem2_0.Auth;
-using BillingSystem2_0.WebAPI.Middlewares.GlobalExceptionHandler;
-using BillingSystem2_0.Infrastructure.Aws.Messaging;
-using BillingSystem2_0.Infrastructure.Aws.InvoiceGenerator;
-using BillingSystem2_0.Infrastructure.Aws.Storage;
-using BillingSystem2_0.WebAPI.Extensions;
 
 namespace BillingSystem2_0.WebAPI
 {
@@ -17,11 +14,9 @@ namespace BillingSystem2_0.WebAPI
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            //Add services to the container.
-            //builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            // Swagger is provided by FastEndpoints (NSwag): SwaggerDocument() in
+            // ServiceRegistrar and UseSwaggerGen() below. Swashbuckle was removed because
+            // it also served /swagger and described GET filters as request bodies.
 
             // Local-only: project configuration into environment variables and
             // configure the AWS SDK profile/region for Development runs.
@@ -38,7 +33,26 @@ namespace BillingSystem2_0.WebAPI
             builder.Services.AddAuth(builder.Configuration);
             //builder.Services.RegisterLambdaFunction(builder.Configuration);
 
+            // Development only: call the API from Swagger without a JWT.
+            // Registered after AddAuth so it can set the default authentication scheme.
+            var useAuthBypass = builder.Environment.IsDevelopment()
+                && builder.Configuration.GetValue("Auth:DevBypass", false);
+            if (useAuthBypass)
+            {
+                builder.Services.AddDevelopmentAuthBypass();
+            }
+
             var app = builder.Build();
+
+            if (useAuthBypass)
+            {
+                app.Logger.LogWarning("Auth:DevBypass is ON. Requests without an Authorization header run as an admin. Development only.");
+            }
+
+            if (app.Environment.IsDevelopment())
+            {
+                app.SeedDevelopmentDataAsync().GetAwaiter().GetResult();
+            }
 
             app.UseCors(options =>
             {
@@ -46,12 +60,6 @@ namespace BillingSystem2_0.WebAPI
                 options.AllowAnyMethod();
                 options.AllowAnyOrigin();
             });
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
             app.UseMiddleware<GlobalExceptionHandler>();
 
             // Local runs may use the http-only URL, where there is no https port to redirect to.
