@@ -9,7 +9,7 @@ namespace BillingSystem2_0.Domain.Filters.Workdays
         public Guid? EmployeeId { get; set; }
         public DateTime? DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
-        public bool IncludeUtmostDates { get; set; } = false;
-        public bool ContainsZeroHoursWorkdays { get; set; } = false;
+        public bool? IncludeUtmostDates { get; set; }
+        public bool? ContainsZeroHoursWorkdays { get; set; }
     }
 }

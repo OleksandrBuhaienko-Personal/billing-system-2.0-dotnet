@@ -1,6 +1,6 @@
-﻿using BillingSystem2_0.Domain.Entities.Domain;
+﻿using BillingSystem2_0.Application.QueryBuilders.Base;
+using BillingSystem2_0.Domain.Entities.Domain;
 using BillingSystem2_0.Domain.Filters.Invoices;
-using BillingSystem2_0.Domain.QueryBuilders.Base;
 using LinqKit;
 
 namespace BillingSystem2_0.Application.QueryBuilders
@@ -23,7 +23,7 @@ namespace BillingSystem2_0.Application.QueryBuilders
 
             if (Filter.DateFrom.HasValue)
             {
-                if (Filter.IncludeUtmostDates)
+                if (Filter.IncludeUtmostDates == true)
                 {
                     FilterExpressions.Add(e => e.CreatedAt >= Filter.DateFrom.Value);
                 }
@@ -35,7 +35,7 @@ namespace BillingSystem2_0.Application.QueryBuilders
 
             if (Filter.DateTo.HasValue)
             {
-                if (Filter.IncludeUtmostDates)
+                if (Filter.IncludeUtmostDates == true)
                 {
                     FilterExpressions.Add(e => e.CreatedAt <= Filter.DateTo.Value);
                 }

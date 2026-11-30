@@ -8,6 +8,6 @@ namespace BillingSystem2_0.Domain.Filters.Invoices
         public Guid? EmployeeId { get; set; }
         public DateTime? DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
-        public bool IncludeUtmostDates { get; set; } = false;
+        public bool? IncludeUtmostDates { get; set; }
     }
 }

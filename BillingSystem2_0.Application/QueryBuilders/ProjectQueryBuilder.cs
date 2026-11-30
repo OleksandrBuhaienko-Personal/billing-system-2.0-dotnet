@@ -1,6 +1,6 @@
-﻿using BillingSystem2_0.Domain.Entities.Domain;
+﻿using BillingSystem2_0.Application.QueryBuilders.Base;
+using BillingSystem2_0.Domain.Entities.Domain;
 using BillingSystem2_0.Domain.Filters.Base;
-using BillingSystem2_0.Domain.QueryBuilders.Base;
 using LinqKit;
 
 namespace BillingSystem2_0.Application.QueryBuilders

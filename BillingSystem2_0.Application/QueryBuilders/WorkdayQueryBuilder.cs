@@ -1,6 +1,6 @@
-﻿using BillingSystem2_0.Domain.Entities.Domain;
+﻿using BillingSystem2_0.Application.QueryBuilders.Base;
+using BillingSystem2_0.Domain.Entities.Domain;
 using BillingSystem2_0.Domain.Filters.Workdays;
-using BillingSystem2_0.Domain.QueryBuilders.Base;
 using LinqKit;
 
 namespace BillingSystem2_0.Application.QueryBuilders
@@ -12,7 +12,7 @@ namespace BillingSystem2_0.Application.QueryBuilders
             Filter.DateFrom = Filter.DateFrom?.ToUniversalTime();
             Filter.DateTo = Filter.DateTo?.ToUniversalTime();
 
-            if(Filter.ContainsZeroHoursWorkdays)
+            if (Filter.ContainsZeroHoursWorkdays == true)
             {
                 FilterExpressions.Add(e => e.Hours >= 0);
             }
@@ -28,24 +28,24 @@ namespace BillingSystem2_0.Application.QueryBuilders
 
             if (Filter.DateFrom.HasValue)
             {
-                if (Filter.IncludeUtmostDates)
-            {
+                if (Filter.IncludeUtmostDates == true)
+                {
                     FilterExpressions.Add(e => e.CreatedAt >= Filter.DateFrom.Value);
-            }
+                }
                 else
-            {
+                {
                     FilterExpressions.Add(e => e.CreatedAt > Filter.DateFrom.Value);
                 }
             }
 
             if (Filter.DateTo.HasValue)
             {
-                if (Filter.IncludeUtmostDates)
+                if (Filter.IncludeUtmostDates == true)
                 {
                     FilterExpressions.Add(e => e.CreatedAt <= Filter.DateTo.Value);
                 }
                 else
-            {
+                {
                     FilterExpressions.Add(e => e.CreatedAt < Filter.DateTo.Value);
                 }
             }
@@ -68,6 +68,7 @@ namespace BillingSystem2_0.Application.QueryBuilders
 
                 Query = Query.Where(predicate);
             }
+
             return Query;
         }
     }

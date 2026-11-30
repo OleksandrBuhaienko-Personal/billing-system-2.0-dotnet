@@ -7,6 +7,6 @@ namespace BillingSystem2_0.Domain.Filters.Employees
         public Guid? DepartmentId { get; set; } = null;
         public Guid? ProjectId { get; set; } = null;
         
-        public decimal Salary { get; set; } = 0;
+        public decimal? Salary { get; set; }
     }
 }
