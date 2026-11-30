@@ -131,6 +131,9 @@ Desktop.ini
 $RECYCLE.BIN/
 # Mac desktop service store files
 .DS_Store
+# Local environment variables (never commit secrets)
+.env
+
 # Project
 .vs
 packages/
