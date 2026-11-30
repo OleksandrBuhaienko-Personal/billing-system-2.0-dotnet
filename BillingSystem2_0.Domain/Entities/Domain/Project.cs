@@ -7,7 +7,8 @@ namespace BillingSystem2_0.Domain.Entities.Domain
 {
     public class Project : BaseEntity
     {
-        private List<Employee> _employees;
+        // Initialized here so every constructor gets a list (the named constructor never set it).
+        private List<Employee> _employees = [];
 
         public string Name { get; private set; }
         public virtual IReadOnlyCollection<Employee> Employees
@@ -27,9 +28,8 @@ namespace BillingSystem2_0.Domain.Entities.Domain
 
         public Project() : base()
         {
-            _employees = new List<Employee>();
         }
-        public Project(string name, IReadOnlyCollection<Employee> employees = null) : base()
+        public Project(string name, IReadOnlyCollection<Employee>? employees = null) : base()
         {
             ChangeProjectName(name);
             if (employees != null)

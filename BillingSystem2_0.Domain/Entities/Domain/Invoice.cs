@@ -6,7 +6,8 @@ namespace BillingSystem2_0.Domain.Entities.Domain
     public class Invoice : BaseEntity
     {
         public Guid EmployeeId { get; private set; }
-        public string DocumentUrl { get; private set; }
+        /// <summary>Link to the generated PDF. Null until invoice generation has finished.</summary>
+        public string? DocumentUrl { get; private set; }
         public int MonthOfCreating { get; private set; }
         public int YearOfCreating { get; private set; }
         public virtual Employee Employee { get; set; }

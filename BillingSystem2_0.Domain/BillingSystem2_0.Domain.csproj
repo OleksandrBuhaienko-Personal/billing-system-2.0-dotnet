@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>netstandard2.1</TargetFramework>
+		<!-- Nullable stays on (EF reads string vs string? as required vs optional columns).
+		     CS8618 is silenced because EF and the mappers fill these properties, not the constructors. -->
+		<NoWarn>$(NoWarn);CS8618</NoWarn>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="NETStandard.Library" />

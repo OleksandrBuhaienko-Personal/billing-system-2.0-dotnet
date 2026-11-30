@@ -18,7 +18,7 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("billing")
-                .HasAnnotation("ProductVersion", "8.0.8")
+                .HasAnnotation("ProductVersion", "10.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -37,6 +37,7 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -61,9 +62,11 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("FirstName")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("LastName")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<Guid>("ProjectId")
@@ -127,6 +130,7 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -148,6 +152,7 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -169,9 +174,11 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("PasswordHash")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -277,11 +284,13 @@ namespace BillingSystem2_0.Infrastructure.Persistance.Migrations
 
             modelBuilder.Entity("BillingSystem2_0.Domain.Entities.Domain.Workday", b =>
                 {
-                    b.HasOne("BillingSystem2_0.Domain.Entities.Domain.Employee", null)
+                    b.HasOne("BillingSystem2_0.Domain.Entities.Domain.Employee", "Employee")
                         .WithMany("Workdays")
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("BillingSystem2_0.Domain.Entities.Domain.Department", b =>
