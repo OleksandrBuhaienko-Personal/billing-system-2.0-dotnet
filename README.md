@@ -90,7 +90,8 @@ flowchart TB
 
 - .NET 10 SDK
 - Docker (for the local Postgres container)
-- EF Core tools: `dotnet tool install --global dotnet-ef`
+- EF Core tools: pinned as a local tool in `BillingSystem2_0.WebAPI/.config/dotnet-tools.json`.
+  Run `dotnet tool restore` once from the `BillingSystem2_0.WebAPI` folder (no global install needed).
 
 ## Run locally
 
@@ -110,30 +111,70 @@ flowchart TB
    `postgres` and database `billingsystem2-0`, matching the Development
    connection string.
 
-3. **Apply the database schema** with EF Core migrations, targeting the
-   Persistance project. No migrations ship with the repo yet, so create the
-   initial one first:
+3. **Apply the database schema** with the EF Core migrations that ship in
+   `Infrastructure/BillingSystem2_0.Infrastructure.Persistance/Migrations`. Run
+   this from the `BillingSystem2_0.WebAPI` folder, where the local `dotnet-ef`
+   tool is registered:
 
    ```bash
-   dotnet ef migrations add Initial \
-     --project Infrastructure/BillingSystem2_0.Infrastructure.Persistance \
-     --startup-project BillingSystem2_0.WebAPI
-
-   dotnet ef database update \
-     --project Infrastructure/BillingSystem2_0.Infrastructure.Persistance \
-     --startup-project BillingSystem2_0.WebAPI
+   cd BillingSystem2_0.WebAPI
+   dotnet tool restore
+   dotnet tool run dotnet-ef database update \
+     --project ../Infrastructure/BillingSystem2_0.Infrastructure.Persistance \
+     --startup-project .
    ```
 
-   Once a migration exists, future runs only need `dotnet ef database update`.
+   This creates the `billing` schema and its tables. Repeat the `database update`
+   command whenever a new migration is added.
 
-4. **Run the API** (the local run profile sets `ASPNETCORE_ENVIRONMENT=Development`):
+4. **Run the API** (the `https` run profile sets `ASPNETCORE_ENVIRONMENT=Development`):
 
    ```bash
    dotnet run --project BillingSystem2_0.WebAPI
    ```
 
+   On the first start in Development the API fills the empty database with sample
+   data (see [Sample data and Development auth](#sample-data-and-development-auth)).
+
 5. **Open Swagger** in your browser to explore and call the endpoints
-   (the Swagger UI is served at the app's root, e.g. `https://localhost:<port>/swagger`).
+   (served at `/swagger`, e.g. `https://localhost:7236/swagger` or
+   `http://localhost:5030/swagger`). In Development you can call every endpoint
+   from Swagger without a token.
+
+### Sample data and Development auth
+
+Both features run **only in the Development environment** and are controlled by
+`appsettings.Development.json`.
+
+**Sample data** (`Seed` section). When the database tables are empty, the API
+seeds them at startup. Each table is filled only while it is empty, so restarting
+never creates duplicates.
+
+| Data | Contents |
+|---|---|
+| Departments | Engineering, Finance |
+| Projects | Billing Platform, Company Website |
+| Employees | Anna Kovalenko, Ben Miller, Clara Novak |
+| Workdays | The last 5 working days for each employee, with some overtime |
+| Invoices | 2 invoices: one with a document URL, one still pending |
+| Roles | `Admin`, `Acountant` (the spelling matches the code) |
+| Users | `admin@billing.local` (Admin), `accountant@billing.local` (Acountant) |
+
+Both users have the password from `Seed:Password` (default `Passw0rd!`). To reseed
+from scratch run `docker compose down -v`, apply the migrations again and start the
+API. Set `"Seed": { "Enabled": false }` to turn seeding off.
+
+**Auth bypass** (`Auth:DevBypass`, `true` in Development). A request without an
+`Authorization` header runs as a built-in user that has both the `Admin` and
+`Acountant` roles, so you can try endpoints in Swagger without logging in. A
+request that does send an `Authorization` header is validated as a normal JWT, so
+you can still test real tokens and roles with the seeded users. The API logs a
+warning at startup while the bypass is on. It is never registered outside
+Development. Set `"Auth": { "DevBypass": false }` to test the real auth flow only.
+
+`Jwt:SecretKey` has a fake development value in `appsettings.Development.json`.
+There is no key in `appsettings.json`, so Production must provide its own (see the
+roadmap).
 
 ## Environments
 
@@ -194,7 +235,41 @@ Both endpoints are anonymous and return a JWT:
   `{ "token": "<jwt>" }`.
 
 Send the token on protected requests via the `Authorization: Bearer <token>`
-header.
+header. To try it locally, log in with a seeded user (for example
+`admin@billing.local` / `Passw0rd!`) and send the returned token from a REST client.
+
+## Database migrations
+
+Migrations live in `Infrastructure/BillingSystem2_0.Infrastructure.Persistance/Migrations`
+and are managed with the local `dotnet-ef` tool (run the commands from the
+`BillingSystem2_0.WebAPI` folder, as in step 3 above). To add one:
+
+```bash
+dotnet tool run dotnet-ef migrations add <Name> \
+  --project ../Infrastructure/BillingSystem2_0.Infrastructure.Persistance \
+  --startup-project .
+```
+
+Nullable reference types are on in every project, including Domain, and the
+annotations on entity properties decide column nullability. A non-nullable `string`
+becomes a `NOT NULL` column; a `string?` (for example `Invoice.DocumentUrl`, which
+is empty until the PDF exists) stays nullable. CS8618 ("non-nullable property
+not set in the constructor") is turned off in the Domain project, because EF and
+the mappers fill those properties. After changing an entity, check for drift with
+`dotnet tool run dotnet-ef migrations has-pending-model-changes` and add a
+migration if it reports changes. When a migration turns a column into `NOT NULL`,
+remove the scaffolded `defaultValue: ""` so existing NULLs fail the migration
+instead of silently becoming empty strings (see `MakeRequiredColumnsNotNull`).
+
+## Tests
+
+```bash
+dotnet test BillingSystem2_0.Tests
+```
+
+Tests use xUnit, Moq and Shouldly. `UnitTestsBase<T>` builds the class under test
+from its constructor and creates a `Mock<T>` for each dependency on demand
+(`Dependency<T>()`). See `SqsMessageHandlerTests` for an example.
 
 ## Roadmap to production
 
