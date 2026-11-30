@@ -1,6 +1,4 @@
-﻿using BillingSystem2_0.Tests;
-
-namespace Ts.Finance.UnitTests;
+﻿namespace BillingSystem2_0.Tests;
 
 /// <summary>
 /// Base class for unit tests providing dependency mocking and test instance creation.

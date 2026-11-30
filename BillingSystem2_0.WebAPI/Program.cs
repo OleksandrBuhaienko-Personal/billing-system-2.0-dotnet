@@ -54,7 +54,11 @@ namespace BillingSystem2_0.WebAPI
             }
             app.UseMiddleware<GlobalExceptionHandler>();
 
-            app.UseHttpsRedirection();
+            // Local runs may use the http-only URL, where there is no https port to redirect to.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseHttpsRedirection();
+            }
 
             
 

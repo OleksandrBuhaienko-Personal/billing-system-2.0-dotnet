@@ -31,15 +31,17 @@ namespace BillingSystem2_0.WebAPI
             services.AddFastEndpoints(x => x.IncludeAbstractValidators = true);
 
             services.AddAutoMapper(typeof(LoginMappingProfile));
+            // Register the Swagger document once: calling SwaggerDocument() twice
+            // registers two documents named "v1" and breaks document generation.
             services.SwaggerDocument(o =>
             {
+                o.EnableJWTBearerAuth = false;
                 o.DocumentSettings = s =>
                 {
                     s.Title = "Billing System API";
                     s.Version = "v1";
                 };
             });
-            services.SwaggerDocument(o => o.EnableJWTBearerAuth = false);
             //Invoice generation injection
             services.AddInvoiceGenerationService(configuration);
             //Injecting aws services
